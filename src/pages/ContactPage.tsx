@@ -175,6 +175,11 @@ export function ContactPage() {
           )}
         </Reveal>
       </main>
+      <footer className="mx-auto w-full max-w-2xl px-5 pb-10 text-xs text-ink-faint sm:px-8">
+        <Link to="/privacy" className="underline underline-offset-2 hover:text-ink">
+          Политика обработки персональных данных
+        </Link>
+      </footer>
       </div>
     </div>
   )
