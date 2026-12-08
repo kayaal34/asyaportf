@@ -6,7 +6,6 @@ import { Footer } from '../components/layout/Footer'
 import { Hero } from '../components/Hero'
 import { About } from '../components/About'
 import { Marquee } from '../components/Marquee'
-import { GrowthChart } from '../components/GrowthChart'
 import { MinimalGrid } from '../components/MinimalGrid'
 import { Services } from '../components/Services'
 import { WorkList } from '../components/WorkList'
@@ -21,7 +20,6 @@ import type { HomeSectionKey } from '../content/site'
 const SECTION_COMPONENTS: Record<HomeSectionKey, () => JSX.Element | null> = {
   about: About,
   marquee: Marquee,
-  growthChart: GrowthChart,
   minimalGrid: MinimalGrid,
   services: Services,
   workList: WorkList,
