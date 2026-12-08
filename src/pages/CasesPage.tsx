@@ -1,7 +1,6 @@
 import { Page, PageHead } from '../components/layout/Page'
 import { Section } from '../components/Section'
 import { Reveal } from '../components/Reveal'
-import { GrowthChart } from '../components/GrowthChart'
 import { useContent } from '../content/store'
 
 export function CasesPage() {
@@ -12,8 +11,8 @@ export function CasesPage() {
     <Page>
       <PageHead
         kicker="Кейсы"
-        title="Кратный рост вблизи"
-        lead="Реальные проекты с цифрами до и после. Метрики — из кабинетов клиентов."
+        title="Рост вблизи"
+        lead="Реальные проекты с цифрами. Метрики — из кабинетов клиентов."
       />
 
       {/* Main case — full width */}
@@ -59,18 +58,16 @@ export function CasesPage() {
                     <thead>
                       <tr className="border-b border-line text-left text-xs tracking-[0.1em] text-ink-faint uppercase">
                         <th className="py-3 pr-4 font-medium">Метрика</th>
-                        <th className="py-3 pr-4 font-medium">До</th>
-                        <th className="py-3 pr-4 font-medium">После</th>
-                        <th className="py-3 font-medium">Δ</th>
+                        <th className="py-3 pr-4 font-medium">За период</th>
+                        <th className="py-3 font-medium">К предыдущему периоду</th>
                       </tr>
                     </thead>
                     <tbody>
                       {main.table.map((r) => (
                         <tr key={r.metric} className="border-b border-line/60">
                           <td className="py-3 pr-4 font-medium">{r.metric}</td>
-                          <td className="py-3 pr-4 text-ink-soft tabular-nums">{r.before}</td>
-                          <td className="py-3 pr-4 font-semibold tabular-nums">{r.after}</td>
-                          <td className="py-3 font-semibold text-accent tabular-nums">{r.delta}</td>
+                          <td className="py-3 pr-4 font-semibold tabular-nums">{r.value}</td>
+                          <td className="py-3 font-semibold text-accent tabular-nums">{r.change}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -101,10 +98,11 @@ export function CasesPage() {
               )}
             </figure>
           )}
+
+          {main.disclaimer && <p className="mt-8 text-xs text-ink-faint">{main.disclaimer}</p>}
         </Section>
       )}
 
-      <GrowthChart />
 
       {/* Other cases */}
       {rest.length > 0 && (

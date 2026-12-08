@@ -90,21 +90,19 @@ export function CaseStudies() {
                           <thead>
                             <tr className="border-b border-line text-left text-xs tracking-[0.12em] text-ink-faint uppercase">
                               <th className="py-3 pr-4 font-medium">Метрика</th>
-                              <th className="py-3 pr-4 font-medium">До</th>
-                              <th className="py-3 pr-4 font-medium">После</th>
-                              <th className="py-3 font-medium">Прирост</th>
+                              <th className="py-3 pr-4 font-medium">За период</th>
+                              <th className="py-3 font-medium">К предыдущему периоду</th>
                             </tr>
                           </thead>
                           <tbody>
                             {item.table.map((row) => (
                               <tr key={row.metric} className="border-b border-line/60">
                                 <td className="py-3 pr-4 font-medium text-ink">{row.metric}</td>
-                                <td className="py-3 pr-4 text-ink-soft tabular-nums">{row.before}</td>
                                 <td className="py-3 pr-4 font-semibold text-ink tabular-nums">
-                                  {row.after}
+                                  {row.value}
                                 </td>
                                 <td className="py-3 font-semibold text-accent tabular-nums">
-                                  {row.delta}
+                                  {row.change}
                                 </td>
                               </tr>
                             ))}
@@ -118,6 +116,8 @@ export function CaseStudies() {
                         {item.insight}
                       </p>
                     )}
+
+                    {item.disclaimer && <p className="mt-6 text-xs text-ink-faint">{item.disclaimer}</p>}
                   </div>
                 </div>
               </div>
