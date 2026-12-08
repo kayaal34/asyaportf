@@ -16,7 +16,7 @@ const d = (s: number) => ({ '--d': `${s}s` }) as CSSProperties
  * column to the right. Scrolling pulls the two lines apart sideways.
  */
 export function Hero() {
-  const { hero: HERO, metrics: METRICS, platforms } = useContent()
+  const { hero: HERO, metrics: METRICS, metricsNote, platforms } = useContent()
   const ready = useIntroDone()
   const reduce = useReducedMotion()
   const ref = useRef<HTMLElement>(null)
@@ -159,7 +159,7 @@ export function Hero() {
               className={cn('flex flex-col gap-1 py-5 sm:py-6', i > 0 && 'border-l border-line pl-4 sm:pl-8')}
             >
               <dd className="font-display text-xl font-bold tracking-[-0.04em] sm:text-4xl lg:text-5xl">
-                <CountUp value={metric.to} decimals={metric.decimals} suffix={metric.unit} />
+                <CountUp value={metric.to} decimals={metric.decimals} suffix={metric.unit} prefix={metric.prefix} />
               </dd>
               <dt className="font-mono text-[0.62rem] tracking-[0.06em] text-ink-faint uppercase sm:text-[0.68rem]">
                 {metric.label}
@@ -168,6 +168,11 @@ export function Hero() {
           ))}
         </div>
       </dl>
+      {metricsNote && (
+        <p className="relative -mx-5 px-5 pb-4 font-mono text-[0.62rem] tracking-[0.06em] text-ink-faint sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+          <span className="mx-auto block max-w-[100rem]">{metricsNote}</span>
+        </p>
+      )}
     </section>
   )
 }

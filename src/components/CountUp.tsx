@@ -8,6 +8,8 @@ type CountUpProps = {
   decimals?: number
   /** Suffix rendered right after the number, e.g. "%", "М ₽". */
   suffix?: string
+  /** Prefix rendered right before the number, e.g. "+". */
+  prefix?: string
   durationMs?: number
   className?: string
 }
@@ -28,6 +30,7 @@ export function CountUp({
   from = 0,
   decimals = 0,
   suffix,
+  prefix,
   durationMs = 2000,
   className,
 }: CountUpProps) {
@@ -53,6 +56,7 @@ export function CountUp({
 
   return (
     <span ref={ref} className={cn('tabular-nums', className)}>
+      {prefix}
       {formatter.format(current)}
       {suffix ? <span className="whitespace-nowrap">{` ${suffix}`}</span> : null}
     </span>
