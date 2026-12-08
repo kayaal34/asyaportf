@@ -27,8 +27,8 @@ export const NAV = [
 export const HERO = {
   kicker: 'Менеджер маркетплейсов · Wildberries / OZON',
   headline: ['Ваш магазин', 'взлетит со мной'],
-  emphasis: 'Рост ×3 за 2–3 месяца',
-  sub: 'Привет, я Ася. Смотрю на магазин как на данные, дизайн и AI — и вывожу его в кратный рост, без гонки за ценой и без новых товаров.',
+  emphasis: 'SEO · Аналитика · Дизайн',
+  sub: 'Привет, я Ася. Смотрю на магазин как на данные, дизайн и AI — и ищу точки роста без гонки за ценой.',
 } as const
 
 /** Personal introduction block — "hi, I'm Asya". */
@@ -37,7 +37,7 @@ export const ABOUT = {
   greeting: 'Привет! Меня зовут Ася',
   realName: 'Анастасия Тюшева',
   pitch:
-    'Помогаю магазинам на Wildberries и OZON выйти в кратный рост — через SEO, дизайн карточек и трезвую юнит-экономику. Давайте выведем ваш товар в топ и сделаем так, чтобы кабинет работал на результат, а не отнимал время.',
+    'Помогаю магазинам на Wildberries и OZON расти — через SEO, дизайн карточек и трезвую юнит-экономику. Давайте улучшим видимость ваших товаров и наведём порядок в кабинете.',
   facts: [
     'УрФУ — международный и корпоративный менеджмент, плюс бизнес-школа УрФУ',
     'Школа менеджеров маркетплейсов MpSkill — практика на реальных кабинетах, оценка «Отлично»',
@@ -64,42 +64,27 @@ export const MARQUEE = [
   'Инфографика',
   'Юнит-экономика',
   'ABC-анализ',
-  'ROAS 3–5×',
+  'Реклама',
   'AI-автоматизация',
 ]
 
 /** Headline metrics — counted up on load / on scroll into view. */
 export const METRICS: MetricItem[] = [
-  {
-    label: 'Заказов в месяц',
-    from: 977,
-    to: 2862,
-    decimals: 0,
-    delta: '+193%',
-  },
-  {
-    label: 'Выручка в месяц',
-    from: 2.5,
-    to: 7.1,
-    unit: 'М ₽',
-    decimals: 1,
-    delta: '+184%',
-  },
-  {
-    label: 'Прироста дало SEO карточек',
-    from: 0,
-    to: 94,
-    unit: '%',
-    decimals: 0,
-    single: true,
-  },
+  { label: 'Заказов', from: 0, to: 62, prefix: '+', unit: '%', decimals: 0, single: true },
+  { label: 'Сумма заказов', from: 0, to: 56, prefix: '+', unit: '%', decimals: 0, single: true },
+  { label: 'Переходов в карточки', from: 0, to: 85, prefix: '+', unit: '%', decimals: 0, single: true },
 ]
+
+/** Caption under the headline metrics: period and comparison base. */
+export const METRICS_NOTE = '15.06–30.07.2026 к предыдущему периоду'
 
 export type MetricItem = {
   label: string
   from: number
   to: number
   unit?: string
+  /** Shown before the number, e.g. "+". */
+  prefix?: string
   decimals: number
   delta?: string
   /** Render a single value rather than a "from → to" transition. */
@@ -115,7 +100,7 @@ export const EXPERTISE: ExpertiseItem[] = [
   {
     index: '01',
     title: 'Карточки под ключ и SEO',
-    body: 'Анализ конкурентов, семантическое ядро, структура под поисковые запросы маркетплейса. Карточка попадает в выдачу и удерживает позиции.',
+    body: 'Анализ конкурентов, семантическое ядро, структура под поисковые запросы маркетплейса. Цель — повысить видимость карточки в поиске.',
     scale: 'wide',
   },
   {
@@ -133,13 +118,13 @@ export const EXPERTISE: ExpertiseItem[] = [
   {
     index: '04',
     title: 'Управление рекламой',
-    body: 'Запускаю рентабельные кампании и держу ROAS 3–5×. Каждый рубль бюджета отбивается.',
+    body: 'Настраиваю кампании, слежу за ставками и ROAS, отключаю неэффективное.',
     scale: 'normal',
   },
   {
     index: '05',
     title: 'Операционка и остатки',
-    body: 'Контроль остатков, подбор товара, мониторинг конкурентов — магазин работает без простоев и кассовых разрывов.',
+    body: 'Контроль остатков, подбор товара, мониторинг конкурентов — чтобы снижать риск простоев и кассовых разрывов.',
     scale: 'wide',
   },
 ]
@@ -240,28 +225,30 @@ export type EdgeItem = {
 
 export const CASES_INTRO = {
   kicker: '07 — Кейсы и метод',
-  title: 'Как выглядит кратный рост вблизи',
+  title: 'Как выглядит рост вблизи',
 }
 
 export const CASES: CaseItem[] = [
   {
     id: 'sandli',
     label: 'Sandli · Детская одежда · Wildberries',
-    period: '23 июня — 4 августа 2026 · 38 дней',
+    period: '15.06–30.07.2026 · 46 дней',
     summary:
       'Магазин детско-подростковой одежды с хорошей базой, но без оптимизации. Задача — поднять видимость и продажи через SEO карточек и рекламу, без изменения цен и загрузки новых товаров.',
     stats: [
-      { label: 'Заказы / мес', value: '977 → 2 862' },
-      { label: 'Выручка / мес', value: '2,5 → 7,1 млн ₽' },
-      { label: 'Заказов из органики', value: '94%' },
-      { label: 'ROAS рекламы', value: '5,2×' },
+      { label: 'Заказы, шт · за период', value: '2 862 (+62%)' },
+      { label: 'Сумма заказов · за период', value: '7,1 млн ₽ (+56%)' },
+      { label: 'Переходы в карточки', value: '117 059 (+85%)' },
+      { label: 'Процент выкупа', value: '52%' },
     ],
     table: [
-      { metric: 'Заказы, шт', before: '977', after: '2 862', delta: '+193%' },
-      { metric: 'Выручка, ₽', before: '2 499 956', after: '7 112 986', delta: '+184%' },
-      { metric: 'Выкупы, шт', before: '496', after: '1 189', delta: '+140%' },
-      { metric: 'Заказов в день', before: '~31', after: '~75', delta: '+140%' },
-      { metric: 'Средний чек', before: '~2 560 ₽', after: '~2 480 ₽', delta: 'стабилен' },
+      { metric: 'Переходы в карточки', value: '117 059', change: '+85%' },
+      { metric: 'Добавления в корзину', value: '11 088', change: '+57%' },
+      { metric: 'Заказы, шт', value: '2 862', change: '+62%' },
+      { metric: 'Заказы, ₽', value: '7 112 986', change: '+56%' },
+      { metric: 'Выкупы, шт', value: '1 189', change: '+50%' },
+      { metric: 'Выкупы, ₽', value: '2 848 809', change: '+39%' },
+      { metric: 'Процент выкупа', value: '52%', change: '—' },
     ],
     steps: [
       'Анализ конкурентов по категориям: школьные юбки-шорты, брюки, джоггеры',
@@ -270,11 +257,11 @@ export const CASES: CaseItem[] = [
       'Реклама: CPM для теста → CPC как основной инструмент, ручные ставки по каждому товару',
       'Акцент бюджета на школьные юбки-шорты — лидера органических продаж',
     ],
-    insight:
-      'Из 2 862 заказов 2 702 пришли органически — 94% без рекламы. Переработка SEO карточек стала главным драйвером; реклама (ROAS 5,2×, 34 000 ₽ бюджета → 1,1 млн ₽) лишь ускорила рост. Лучший товар — юбка: CTR 5,66%, ROAS 8,7×.',
+    insight: 'Переработали SEO и инфографику карточек, настроили рекламу.',
     proofImage: '/asya/case-funnel-after.png',
     proofCaption:
-      'WB Партнёры · воронка продаж, 15.06 → 30.07: переходы 117 059 (+85%), заказы 2 862 шт / 7 112 986 ₽, выкуп 52%.',
+      'WB Партнёры · воронка продаж, 15.06–30.07.2026 к предыдущему периоду: переходы 117 059 (+85%), заказы 2 862 шт (+62%) на 7 112 986 ₽ (+56%), выкуп 52%.',
+    disclaimer: 'Результаты конкретного проекта. В другом магазине они могут отличаться.',
   },
   {
     id: 'ozon-finmodel',
@@ -285,7 +272,7 @@ export const CASES: CaseItem[] = [
     stats: [
       { label: 'Категории', value: 'Мебель · сувениры · одежда' },
       { label: 'Модель', value: 'Unit-экономика + ABC' },
-      { label: 'Результат', value: 'Прибыль видна до закупки' },
+      { label: 'Результат', value: 'Расчёт прибыли до закупки' },
     ],
     steps: [
       'Аудит кабинета: состояние, проблемные SKU, замороженные деньги',
@@ -325,8 +312,10 @@ export type CaseItem = {
   summary: string
   stats: { label: string; value: string }[]
   steps: string[]
-  /** Optional before/after comparison table. */
-  table?: { metric: string; before: string; after: string; delta: string }[]
+  /** Optional table: value for the period and change vs the previous period. */
+  table?: { metric: string; value: string; change: string }[]
+  /** Optional small print under the case. */
+  disclaimer?: string
   /** Optional closing insight paragraph. */
   insight?: string
   /** Optional screenshot / proof image. */
@@ -339,7 +328,7 @@ export const CONTACT_SECTION = {
   title: 'Обсудим ваш магазин',
   status: 'Сейчас беру 1–2 проекта на ведение',
   statusNote:
-    'Только по совмещению — один долгосрочный проект уже в работе. Рассматриваю магазины, которым нужен кратный рост, а не поддержка «как есть».',
+    'Только по совмещению — один долгосрочный проект уже в работе. Рассматриваю магазины, которым нужен рост, а не поддержка «как есть».',
   cta: 'Написать в Telegram',
   closing: 'Портфолио с разбором методов и примерами карточек — в закрытом Telegram-канале.',
 }
@@ -349,7 +338,7 @@ export const CONTACT_PAGE = {
   kicker: 'Заявка',
   title: 'Оставьте заявку на разбор магазина',
   intro:
-    'Коротко опишите магазин и задачу. Отвечу в течение дня в Telegram или на почту с первичной оценкой точек роста — бесплатно и без обязательств.',
+    'Коротко опишите магазин и задачу. Отвечу в течение 1 рабочего дня в Telegram или на почту с первичной оценкой точек роста — бесплатно и без обязательств.',
   successTitle: 'Заявка отправлена',
   successText: 'Спасибо! Я свяжусь с вами в ближайшее время. Если удобнее — можно сразу написать в Telegram.',
   submitLabel: 'Отправить заявку',
@@ -361,7 +350,7 @@ export const CHANNELS: Channel[] = [
     label: 'Telegram',
     value: CONTACT.telegramHandle,
     href: CONTACT.telegramUrl,
-    hint: 'Пишите сюда — отвечаю в течение дня',
+    hint: 'Пишите сюда — отвечу в течение 1 рабочего дня',
     primary: true,
   },
   {
@@ -395,35 +384,6 @@ export const CREDIT = {
   name: 'kayaal.is-a.dev',
   url: 'https://kayaal.is-a.dev/',
 }
-
-/**
- * The growth story as data — two small-multiple charts (orders, revenue) over
- * the 38-day sprint. Endpoints are the real result; the weekly points between
- * them are illustrative of the trajectory and are fully editable in the panel.
- */
-export const GROWTH_INTRO = {
-  kicker: '01 — Динамика',
-  title: 'Как рос магазин за 38 дней',
-  caption: 'Детская одежда · Wildberries. Точки — недельные срезы, концы — фактический результат.',
-}
-
-export const GROWTH_POINTS: GrowthPoint[] = [
-  { label: 'Старт', orders: 977, revenue: 2.5 },
-  { label: 'Нед. 1', orders: 1120, revenue: 2.9 },
-  { label: 'Нед. 2', orders: 1490, revenue: 3.8 },
-  { label: 'Нед. 3', orders: 1990, revenue: 5.0 },
-  { label: 'Нед. 4', orders: 2350, revenue: 5.9 },
-  { label: 'Нед. 5', orders: 2660, revenue: 6.6 },
-  { label: '38 дней', orders: 2862, revenue: 7.1 },
-]
-
-export const GROWTH_MILESTONES: GrowthMilestone[] = [
-  { at: 1, label: 'Переработка SEO-карточек' },
-  { at: 3, label: 'Разгон рекламы, ROAS 3–5×' },
-]
-
-export type GrowthPoint = { label: string; orders: number; revenue: number }
-export type GrowthMilestone = { at: number; label: string }
 
 /** Dense pill cluster of methods and tools — adds texture, signals depth. */
 export const TOOLBOX_INTRO = {
@@ -467,8 +427,8 @@ export const SERVICES: ServiceItem[] = [
       'Переписанные названия и описания',
       'Продающая инфографика',
     ],
-    result: '+50–200% видимости в первые 2 недели',
-    price: '15–25 000 ₽ · разово',
+    result: 'Семантика, новые тексты и инфографика под ваш товар',
+    price: '15–25 000 ₽ · разово. Цена зависит от количества карточек, объём фиксируется в договоре',
   },
   {
     title: 'Управление рекламой',
@@ -479,7 +439,7 @@ export const SERVICES: ServiceItem[] = [
       'Ежедневная оптимизация ставок и ключей',
       'Еженедельные отчёты по метрикам',
     ],
-    result: 'Гарантия ROAS 3× — или возврат денег за первый месяц',
+    result: 'Еженедельные отчёты по расходам и результатам рекламы',
     price: '2–5 000 ₽ / мес',
   },
   {
@@ -491,7 +451,7 @@ export const SERVICES: ServiceItem[] = [
       'ABC-анализ ассортимента',
       'Прогноз продаж на квартал + таблица с автоматизацией',
     ],
-    result: 'Видите чистую прибыль ещё до закупки',
+    result: 'Расчёт плановой прибыли до закупки',
     price: '10–15 000 ₽ · разово',
   },
   {
@@ -503,7 +463,7 @@ export const SERVICES: ServiceItem[] = [
       'AI-аватары и короткое видео товара',
       'Единый стиль на всю линейку',
     ],
-    result: 'Визуал, который не скопируют, в 3× быстрее и в 5× дешевле',
+    result: 'Единый стиль и визуал без студийной съёмки',
     price: 'Пакетом или за карточку',
   },
 ]
@@ -520,15 +480,15 @@ export type ServiceItem = {
 export const FAQ: FaqItem[] = [
   {
     q: 'За сколько времени будут результаты?',
-    a: 'SEO-оптимизация — заметный эффект за 7–10 дней. Реклама — с первого дня. Устойчивый рост — 2–3 месяца.',
+    a: 'Срок работ согласуем заранее. Эффект зависит от ниши и состояния магазина, оцениваем его по данным кабинета.',
   },
   {
     q: 'Вы гарантируете рост как в кейсах?',
-    a: 'Нет — каждый магазин уникален, рост зависит от ниши, конкуренции и текущего состояния. Но я гарантирую ROAS 3× на рекламе или возврат денег за первый месяц.',
+    a: 'Нет. Результат зависит от товара, цены, остатков, ниши, конкуренции, рекламного бюджета и правил площадки. Я отвечаю за объём и качество согласованных работ.',
   },
   {
     q: 'Какой минимальный бюджет на рекламу?',
-    a: 'От 20 000 ₽ / мес. При меньшем сложнее выйти на ROAS 3×. Есть вариант без рекламы — только SEO-оптимизация карточек.',
+    a: 'От 20 000 ₽ / мес. При меньшем бюджете сложнее набрать данные для оптимизации. Есть вариант без рекламы — только SEO-оптимизация карточек.',
   },
   {
     q: 'С какими категориями работаете?',
@@ -556,12 +516,6 @@ export type FaqItem = { q: string; a: string }
 /* ---- Отзывы ---- */
 export const TESTIMONIALS: Testimonial[] = [
   {
-    name: 'Сергей К.',
-    role: 'Селлер детской одежды',
-    text: 'За месяц выросли на 193%. Ася разобралась в нише быстрее, чем предыдущий менеджер за полгода.',
-    result: '+193% заказов',
-  },
-  {
     name: 'Алексей М.',
     role: 'Селлер мебели',
     text: 'Не думал, что таблица финмодели спасёт бизнес от разорения. Теперь закупаю партии без страха.',
@@ -580,7 +534,7 @@ export type Testimonial = { name: string; role: string; text: string; result: st
 export const AI_INTRO = {
   kicker: 'AI-портфолио',
   title: 'Мой мир AI — когда нейросети работают на результат',
-  sub: 'Я не просто использую AI. Я генерирую уникальный контент, который продаёт, экономит бюджет и выполняет за вас 10 часов работы за 30 минут.',
+  sub: 'Создаю с помощью AI визуал для карточек и соцсетей и дорабатываю его вручную.',
 }
 export const AI_WORKS: AiWork[] = [
   {
@@ -752,12 +706,6 @@ export type ContactSection = {
   closing: string
 }
 export type Credit = { label: string; name: string; url: string }
-export type GrowthIntro = SectionIntro & { caption: string }
-export type Growth = {
-  intro: GrowthIntro
-  points: GrowthPoint[]
-  milestones: GrowthMilestone[]
-}
 export type Toolbox = { intro: SectionIntro; tags: string[] }
 export type Services = { intro: SectionIntro; items: ServiceItem[] }
 export type AiIntro = SectionIntro & { sub: string }
@@ -765,7 +713,6 @@ export type AiIntro = SectionIntro & { sub: string }
 export type HomeSectionKey =
   | 'about'
   | 'marquee'
-  | 'growthChart'
   | 'minimalGrid'
   | 'services'
   | 'workList'
@@ -778,7 +725,6 @@ export type HomeSectionKey =
 export const HOME_SECTION_LABELS: Record<HomeSectionKey, string> = {
   about: 'Знакомство',
   marquee: 'Бегущая строка',
-  growthChart: 'Графики роста',
   minimalGrid: 'Мини-сетка фактов',
   services: 'Услуги',
   workList: 'Мои работы',
@@ -792,7 +738,6 @@ export const HOME_SECTION_LABELS: Record<HomeSectionKey, string> = {
 const DEFAULT_HOME_SECTIONS: HomeSectionKey[] = [
   'about',
   'marquee',
-  'growthChart',
   'minimalGrid',
   'services',
   'workList',
@@ -803,6 +748,17 @@ const DEFAULT_HOME_SECTIONS: HomeSectionKey[] = [
   'faq',
 ]
 
+/**
+ * Legal documents for /privacy and /consent. Plain text, paragraphs separated
+ * by a blank line; the owner pastes the final wording in the admin panel.
+ */
+export const LEGAL = {
+  privacy: '',
+  consent: '',
+}
+
+export type Legal = { privacy: string; consent: string }
+
 export type SiteContent = {
   contact: ContactInfo
   nav: NavItem[]
@@ -812,7 +768,7 @@ export type SiteContent = {
   platforms: string[]
   marquee: string[]
   metrics: MetricItem[]
-  growth: Growth
+  metricsNote: string
   expertiseIntro: SectionIntro
   expertise: ExpertiseItem[]
   workIntro: WorkIntro
@@ -833,6 +789,7 @@ export type SiteContent = {
   contactSection: ContactSection
   channels: Channel[]
   credit: Credit
+  legal: Legal
   homeSections: HomeSectionKey[]
 }
 
@@ -850,11 +807,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   platforms: [...PLATFORMS],
   marquee: [...MARQUEE],
   metrics: METRICS.map((m) => ({ ...m })),
-  growth: {
-    intro: { ...GROWTH_INTRO },
-    points: GROWTH_POINTS.map((p) => ({ ...p })),
-    milestones: GROWTH_MILESTONES.map((m) => ({ ...m })),
-  },
+  metricsNote: METRICS_NOTE,
   expertiseIntro: { ...EXPERTISE_INTRO },
   expertise: EXPERTISE.map((e) => ({ ...e })),
   workIntro: { ...WORK_INTRO },
@@ -883,6 +836,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   contactSection: { ...CONTACT_SECTION },
   channels: CHANNELS.map((c) => ({ ...c })),
   credit: { ...CREDIT },
+  legal: { ...LEGAL },
   homeSections: [...DEFAULT_HOME_SECTIONS],
 }
 
