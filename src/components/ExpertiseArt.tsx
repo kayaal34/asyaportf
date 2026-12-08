@@ -201,7 +201,7 @@ function AdsArt() {
       })}
       <rect className="draw" style={d(1.1)} pathLength={1} x="138" y="248" width="124" height="36" rx="18" stroke="var(--accent)" strokeWidth="1.6" />
       <text className="fade" style={{ ...mono, ...d(1.4) }} x="200" y="271" fontSize="13" textAnchor="middle" fill="var(--accent)">
-        ROAS 3×
+        ROAS
       </text>
       <circle className="draw" style={d(1.2)} pathLength={1} cx="352" cy="262" r="22" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.4" />
       <circle className="draw" style={d(1.35)} pathLength={1} cx="352" cy="262" r="12" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.6" />

@@ -64,6 +64,7 @@ export function BeforeAfter() {
           <p className="text-lead text-ink">
             Один и тот же товар. Слева — как было, справа — после переработки.
           </p>
+          <p className="text-xs text-ink-faint">Условный пример, не реальный товар</p>
           <ul className="flex flex-col border-t border-line font-mono text-[0.72rem] tracking-[0.04em] text-ink-soft uppercase">
             {['Инфографика под возражения', 'Выноски с выгодами', 'Понятное название', 'Цена и скидка на виду'].map(
               (t, i) => (

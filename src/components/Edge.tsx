@@ -57,7 +57,7 @@ export function Edge() {
         </div>
 
         <ScrollWords
-          text="Итог всех пунктов — предсказуемость. Вы понимаете, за счёт чего растёт магазин, и можете это повторить."
+          text="Вы понимаете, что делается в магазине и на каких данных основаны решения."
           className="mt-16 max-w-4xl text-[clamp(1.5rem,3vw,2.8rem)] leading-[1.12] font-semibold tracking-[-0.035em] text-paper lg:ml-[25%]"
           dim={0.18}
         />
