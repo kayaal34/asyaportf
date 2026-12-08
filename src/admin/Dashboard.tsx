@@ -7,8 +7,6 @@ import type {
   Channel,
   ExpertiseItem,
   FaqItem,
-  GrowthMilestone,
-  GrowthPoint,
   MetricItem,
   ServiceItem,
   SiteContent,
@@ -231,7 +229,7 @@ export function Dashboard() {
                   <Field label="Единица (₽, % …)">
                     <TextInput value={it.unit ?? ''} onChange={(v) => update({ unit: v || undefined })} />
                   </Field>
-                  <Field label="Прирост (+193%)">
+                  <Field label="Прирост (+62%)">
                     <TextInput value={it.delta ?? ''} onChange={(v) => update({ delta: v || undefined })} />
                   </Field>
                 </div>
@@ -300,81 +298,6 @@ export function Dashboard() {
           />
         </Panel>
 
-        <Panel title="Динамика (графики)" desc="Два графика роста за 38 дней и отметки на них.">
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field label="Надпись сверху">
-              <TextInput
-                value={draft.growth.intro.kicker}
-                onChange={(v) =>
-                  patch('growth', { ...draft.growth, intro: { ...draft.growth.intro, kicker: v } })
-                }
-              />
-            </Field>
-            <Field label="Заголовок">
-              <TextInput
-                value={draft.growth.intro.title}
-                onChange={(v) =>
-                  patch('growth', { ...draft.growth, intro: { ...draft.growth.intro, title: v } })
-                }
-              />
-            </Field>
-          </div>
-          <Field label="Подпись под заголовком">
-            <TextArea
-              value={draft.growth.intro.caption}
-              onChange={(v) =>
-                patch('growth', { ...draft.growth, intro: { ...draft.growth.intro, caption: v } })
-              }
-              rows={2}
-            />
-          </Field>
-          <Field label="Точки графика" hint="Первая и последняя — фактический результат; между — недельные срезы.">
-            <Repeater
-              items={draft.growth.points}
-              onChange={(v) => patch('growth', { ...draft.growth, points: v })}
-              create={(): GrowthPoint => ({ label: 'Нед. N', orders: 0, revenue: 0 })}
-              title={(p) => p.label || 'точка'}
-              addLabel="точку"
-              render={(p, update) => (
-                <div className="grid gap-3 sm:grid-cols-3">
-                  <Field label="Подпись">
-                    <TextInput value={p.label} onChange={(v) => update({ label: v })} />
-                  </Field>
-                  <Field label="Заказы / мес">
-                    <NumberInput value={p.orders} onChange={(v) => update({ orders: v })} step="1" />
-                  </Field>
-                  <Field label="Выручка, млн ₽">
-                    <NumberInput value={p.revenue} onChange={(v) => update({ revenue: v })} />
-                  </Field>
-                </div>
-              )}
-            />
-          </Field>
-          <Field label="Отметки на графике" hint="«Точка» — номер точки выше, начиная с 0.">
-            <Repeater
-              items={draft.growth.milestones}
-              onChange={(v) => patch('growth', { ...draft.growth, milestones: v })}
-              create={(): GrowthMilestone => ({ at: 1, label: '' })}
-              title={(m) => m.label || 'отметка'}
-              addLabel="отметку"
-              render={(m, update) => (
-                <div className="grid gap-3 sm:grid-cols-[6rem_1fr]">
-                  <Field label="Точка №">
-                    <NumberInput
-                      value={m.at}
-                      onChange={(v) => update({ at: Math.max(0, Math.round(v)) })}
-                      step="1"
-                    />
-                  </Field>
-                  <Field label="Текст">
-                    <TextInput value={m.label} onChange={(v) => update({ label: v })} />
-                  </Field>
-                </div>
-              )}
-            />
-          </Field>
-        </Panel>
 
         <Panel title="Экспертиза" desc="Плитки с направлениями работы.">
           <SectionIntroFields
@@ -786,6 +709,18 @@ export function Dashboard() {
               <TextInput value={draft.credit.url} onChange={(v) => patch('credit', { ...draft.credit, url: v })} />
             </Field>
           </div>
+        </Panel>
+
+        <Panel
+          title="Документы: персональные данные"
+          desc="Тексты страниц /privacy и /consent. Абзацы разделяйте пустой строкой."
+        >
+          <Field label="Политика обработки персональных данных (/privacy)">
+            <TextArea rows={12} value={draft.legal.privacy} onChange={(v) => patch('legal', { ...draft.legal, privacy: v })} />
+          </Field>
+          <Field label="Согласие на обработку персональных данных (/consent)">
+            <TextArea rows={12} value={draft.legal.consent} onChange={(v) => patch('legal', { ...draft.legal, consent: v })} />
+          </Field>
         </Panel>
 
         <p className="pt-4 text-center text-xs text-ink-faint">

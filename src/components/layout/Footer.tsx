@@ -27,7 +27,7 @@ export function Footer() {
           </p>
           <Reveal group>
             <h2 className="mt-8 text-[clamp(2.8rem,8.5vw,9.5rem)] leading-[0.88] font-extrabold tracking-[-0.055em] text-balance">
-              <MaskWords text="Готовы вырасти в 3 раза за 2–3 месяца?" baseDelay={0.05} accentLast />
+              <MaskWords text="Обсудим ваш магазин?" baseDelay={0.05} accentLast />
             </h2>
           </Reveal>
 
@@ -82,6 +82,9 @@ export function Footer() {
           <span>
             © {year} {contact.fullName}
           </span>
+          <a href="/privacy" className="transition-colors hover:text-paper">
+            Политика обработки персональных данных
+          </a>
           {credit.url ? (
             <a
               href={credit.url}

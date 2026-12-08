@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { Header } from '../components/layout/Header'
 import { Reveal } from '../components/Reveal'
 import { useContent } from '../content/store'
@@ -146,7 +147,17 @@ export function ContactPage() {
                   onChange={(e) => setConsent(e.target.checked)}
                   className="mt-0.5 size-4 shrink-0 accent-[var(--accent)]"
                 />
-                Согласен(на) на обработку персональных данных для ответа на заявку.
+                <span>
+                  Я даю{' '}
+                  <Link to="/consent" target="_blank" className="underline underline-offset-2 hover:text-ink">
+                    согласие на обработку персональных данных
+                  </Link>{' '}
+                  и принимаю{' '}
+                  <Link to="/privacy" target="_blank" className="underline underline-offset-2 hover:text-ink">
+                    политику обработки персональных данных
+                  </Link>
+                  .
+                </span>
               </label>
 
               {error && <p className="mt-4 text-sm text-accent">{error}</p>}
@@ -159,7 +170,7 @@ export function ContactPage() {
                 {status === 'sending' ? 'Отправляю…' : CONTACT_PAGE.submitLabel}
                 <span aria-hidden>→</span>
               </button>
-              <p className="mt-4 text-xs text-ink-faint">Отвечу в течение 2 часов в рабочее время.</p>
+              <p className="mt-4 text-xs text-ink-faint">Отвечу в течение 1 рабочего дня.</p>
             </form>
           )}
         </Reveal>
